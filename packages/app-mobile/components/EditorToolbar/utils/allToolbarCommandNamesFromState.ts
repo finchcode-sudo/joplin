@@ -4,6 +4,7 @@ import { EditorCommandType } from '@joplin/editor/types';
 
 const builtInCommandNames = [
 	'attachFile',
+	EditorCommandType.EditLink,
 	'synchronize',
 	'-',
 	'editor.textHeading1',
@@ -35,7 +36,6 @@ const builtInCommandNames = [
 	'-',
 	'insertDateTime',
 	'-',
-	EditorCommandType.EditLink,
 	'setTags',
 	EditorCommandType.ToggleSearch,
 	'hideKeyboard',

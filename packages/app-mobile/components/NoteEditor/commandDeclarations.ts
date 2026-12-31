@@ -171,7 +171,7 @@ const declarations: CommandDeclaration[] = [
 	{
 		name: EditorCommandType.EditLink,
 		label: () => _('Link'),
-		iconName: 'material link',
+		iconName: 'material link-variant',
 	},
 	{
 		name: `editor.${EditorCommandType.GoDocStart}`,

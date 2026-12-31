@@ -47,7 +47,7 @@ jobs:
           source .github/scripts/retry.sh
           cd packages/app-mobile/android
           retry ./gradlew help
-          ./gradlew assembleRelease
+          ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
           version=$(sed -n 's/.*versionName "\(.*\)"/\1/p' app/build.gradle)
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/joplin-$version.apk"
           echo "VERSION=$version" >> "$GITHUB_ENV"

@@ -19,6 +19,9 @@ export const declaration: CommandDeclaration = {
 	name: 'openItem',
 };
 
+// Matches links written without a protocol, such as "example.com/page"
+const bareDomainRegex = /^(?!.*\.(md|txt|pdf|png|jpe?g|html?)$)([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?([/?#]\S*)?$/i;
+
 const openItemById = async (itemId: string, hash?: string) => {
 	logger.info(`Navigating to item ${itemId}`);
 	const item: BaseItemEntity = await BaseItem.loadItemById(itemId);
@@ -67,6 +70,8 @@ export const runtime = (): CommandRuntime => {
 						throw new Error('Unsupported protocol');
 					}
 					shim.openUrl(link);
+				} else if (bareDomainRegex.test(link)) {
+					shim.openUrl(`https://${link}`);
 				} else {
 					throw new Error('Unsupported protocol');
 				}
